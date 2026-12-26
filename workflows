@@ -1,0 +1,23 @@
+name: Hourly Auto Commit
+
+on:
+  schedule:
+    # প্রতি ঘণ্টার জন্য
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  auto_commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Make changes
+        run: |
+          date >> timestamp.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add timestamp.txt
+          git commit -m "Hourly auto commit"
+          git push
